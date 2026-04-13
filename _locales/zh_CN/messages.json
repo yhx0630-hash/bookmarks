@@ -1,0 +1,438 @@
+{
+  "extName": {
+    "message": "BookmarkVault - 书签加密箱"
+  },
+  "extDescription": {
+    "message": "为 Chrome / Safari 书签提供加密保护，锁定时书签从书签栏消失，解锁后完整恢复（Safari 需用 Xcode 打包为扩展应用）"
+  },
+  "unsupportedTitle": {
+    "message": "无法使用书签功能"
+  },
+  "unsupportedDesc": {
+    "message": "当前环境未向扩展开放书签 API，或浏览器版本过旧。请使用 Xcode 将 BookmarkVault 转换为 Safari Web Extension 并安装；并保持 Safari 为较新版本。若已在 Safari 中安装仍见此页，请升级 macOS / Safari 后重试。"
+  },
+  "createFirstVault": {
+    "message": "创建第一个加密箱"
+  },
+  "noVaultsTitle": {
+    "message": "还没有书签加密箱"
+  },
+  "noVaultsDesc": {
+    "message": "选择一个书签文件夹，为它设置密码保护。你的书签链接将只有输入正确密码才能访问。"
+  },
+  "vaultName": {
+    "message": "加密箱名称"
+  },
+  "selectFolder": {
+    "message": "选择要保护的书签文件夹"
+  },
+  "selectFolderHint": {
+    "message": "选择后，该文件夹下所有书签将受密码保护"
+  },
+  "password": {
+    "message": "密码"
+  },
+  "confirmPassword": {
+    "message": "确认密码"
+  },
+  "passwordHint": {
+    "message": "密码提示（忘记密码时显示）"
+  },
+  "passwordHintTip": {
+    "message": "提示内容不要直接包含密码"
+  },
+  "createVault": {
+    "message": "创建加密箱"
+  },
+  "unlock": {
+    "message": "解锁显示"
+  },
+  "lock": {
+    "message": "锁定隐藏"
+  },
+  "viewBookmarks": {
+    "message": "查看书签"
+  },
+  "manage": {
+    "message": "管理"
+  },
+  "locked": {
+    "message": "已隐藏"
+  },
+  "unlocked": {
+    "message": "书签可见"
+  },
+  "tempLocked": {
+    "message": "暂时锁定"
+  },
+  "biometric": {
+    "message": "生物识别"
+  },
+  "useBiometric": {
+    "message": "使用生物识别解锁"
+  },
+  "orEnterPassword": {
+    "message": "或输入密码"
+  },
+  "forgotPassword": {
+    "message": "忘记密码？"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "vaultUnlocked": {
+    "message": "加密箱已解锁"
+  },
+  "lockConfirmTitle": {
+    "message": "锁定并隐藏书签"
+  },
+  "lockConfirmDesc": {
+    "message": "锁定后，该文件夹下的所有书签将从书签栏消失，加密存储在本地。解锁后书签将完整恢复。"
+  },
+  "lockConfirmDesc1": {
+    "message": "锁定后，"
+  },
+  "lockConfirmDesc2": {
+    "message": "文件夹下的所有书签将从书签栏消失，加密存储在本地。"
+  },
+  "lockConfirmDesc3": {
+    "message": "解锁后书签将完整恢复。"
+  },
+  "enterPasswordConfirm": {
+    "message": "输入密码确认"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "confirmLock": {
+    "message": "确认锁定隐藏"
+  },
+  "backupProtection": {
+    "message": "备份保护"
+  },
+  "backupAutoInfo": {
+    "message": "锁定后会自动保存 HTML 备份到下载文件夹，书签变更时自动更新。"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "languageSystem": {
+    "message": "跟随系统"
+  },
+  "languageZh": {
+    "message": "简体中文"
+  },
+  "languageEn": {
+    "message": "English"
+  },
+  "theme": {
+    "message": "主题"
+  },
+  "themeSystem": {
+    "message": "跟随系统"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "recoveryKey": {
+    "message": "恢复密钥"
+  },
+  "recoveryKeyTitle": {
+    "message": "你的恢复密钥"
+  },
+  "recoveryKeyWarning": {
+    "message": "请立即保存这个恢复密钥。如果忘记密码，可以用它重置。关闭后无法再次查看此密钥。"
+  },
+  "copyKey": {
+    "message": "复制密钥"
+  },
+  "keySaved": {
+    "message": "我已安全保存密钥"
+  },
+  "passwordRecovery": {
+    "message": "密码恢复"
+  },
+  "viewHint": {
+    "message": "查看提示"
+  },
+  "resetWithKey": {
+    "message": "使用密钥重置"
+  },
+  "enterRecoveryKey": {
+    "message": "输入恢复密钥"
+  },
+  "newPassword": {
+    "message": "新密码"
+  },
+  "resetPassword": {
+    "message": "重置密码"
+  },
+  "changePassword": {
+    "message": "更改密码"
+  },
+  "currentPassword": {
+    "message": "当前密码"
+  },
+  "deleteVault": {
+    "message": "删除加密箱"
+  },
+  "dangerZone": {
+    "message": "危险操作"
+  },
+  "backupMode": {
+    "message": "备份模式"
+  },
+  "backupModeAuto": {
+    "message": "自动模式 - 保存到隐藏文件夹"
+  },
+  "backupModeManual": {
+    "message": "手动模式 - 保存到自选位置"
+  },
+  "exportBackup": {
+    "message": "导出备份到本地"
+  },
+  "importBackup": {
+    "message": "从 HTML 导入书签"
+  },
+  "viewBackupPath": {
+    "message": "查看备份路径"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "show": {
+    "message": "显示"
+  },
+  "hide": {
+    "message": "隐藏"
+  },
+  "copied": {
+    "message": "已复制"
+  },
+  "error": {
+    "message": "错误"
+  },
+  "success": {
+    "message": "成功"
+  },
+  "warning": {
+    "message": "警告"
+  },
+  "howToUse": {
+    "message": "使用说明"
+  },
+  "howToUseDesc": {
+    "message": "1. 选择一个书签文件夹进行保护\\n2. 设置密码后，该文件夹的书签将被加密隐藏\\n3. 解锁后书签恢复显示，可正常访问\\n4. 请妥善保存恢复密钥，用于密码重置"
+  },
+  "manageVault": {
+    "message": "管理加密箱"
+  },
+  "backupFolder": {
+    "message": "备份文件夹"
+  },
+  "terminalCommand": {
+    "message": "终端命令"
+  },
+  "clickToCopy": {
+    "message": "点击命令可复制到剪贴板"
+  },
+  "uiSettings": {
+    "message": "界面设置"
+  },
+  "backupAndImport": {
+    "message": "备份与导入"
+  },
+  "chooseBackupLocation": {
+    "message": "选择备份保存位置"
+  },
+  "backupLocationHint": {
+    "message": "选择书签备份文件的保存文件夹"
+  },
+  "autoBackupHint": {
+    "message": "自动模式下备份自动管理，无需手动操作"
+  },
+  "exportBackupHint": {
+    "message": "将备份导出到您选择的位置"
+  },
+  "importBackupHint": {
+    "message": "从 HTML 文件恢复书签到当前文件夹"
+  },
+  "viewKeyHint": {
+    "message": "输入当前密码查看密钥"
+  },
+  "newHintPlaceholder": {
+    "message": "新的密码提示（可选）"
+  },
+  "enterVaultPassword": {
+    "message": "输入加密箱密码"
+  },
+  "lockWarning": {
+    "message": "密码输错次数过多，已临时锁定"
+  },
+  "lockWaitRetry": {
+    "message": "请等待后重试，或使用恢复密钥重置密码"
+  },
+  "keyOnlyOnce": {
+    "message": "警告：此密钥只显示一次，请截图或记录到安全的地方。"
+  },
+  "hintLabel": {
+    "message": "你在创建时设置的密码提示："
+  },
+  "recoveryKeyFormat": {
+    "message": "格式：XXXXXXXX-XXXXXXXX-... (保存时的密钥)"
+  },
+  "setNewPassword": {
+    "message": "设置新密码"
+  },
+  "enterNewPasswordAgain": {
+    "message": "再次输入新密码"
+  },
+  "loadingFolders": {
+    "message": "加载书签文件夹中..."
+  },
+  "exampleWork": {
+    "message": "例如：工作书签、私密链接"
+  },
+  "min6Chars": {
+    "message": "至少6位字符"
+  },
+  "enterAgain": {
+    "message": "再次输入密码"
+  },
+  "hintExample": {
+    "message": "例如：我的生日+爱宠名字（可选）"
+  },
+  "btnNewVaultTitle": { "message": "新建加密箱" },
+  "btnSettingsTitle": { "message": "设置" },
+  "backupManualModeLabel": { "message": "手动备份模式：" },
+  "backupManualModeDesc": { "message": "锁定后会提示您选择 HTML 备份的保存位置，同时保留本地副本。" },
+  "backupAutoModeLabel": { "message": "自动备份模式：" },
+  "toastEnterPasswordToLock": { "message": "请输入密码确认锁定" },
+  "errPasswordWrong": { "message": "密码错误" },
+  "lockSpinnerPreparing": { "message": "准备备份..." },
+  "errReadBookmarkFolder": { "message": "无法读取书签文件夹" },
+  "lockSpinnerWaitingLocation": { "message": "等待选择备份位置..." },
+  "lockSpinnerAutoSave": { "message": "自动保存备份..." },
+  "toastLockCancelledNoBackup": { "message": "已取消锁定（未导出备份）" },
+  "errBackupExportPrefix": { "message": "备份导出失败：" },
+  "lockSpinnerEncrypting": { "message": "加密并隐藏书签..." },
+  "errLockFailedPrefix": { "message": "锁定失败：" },
+  "toastLockedNoBookmarkChange": { "message": "已锁定（书签未变更，跳过备份）" },
+  "toastLockedBookmarksHidden": { "message": "已锁定，书签已从书签栏隐藏" },
+  "backupToastLockedTitle": { "message": "✓ 已锁定，书签已隐藏" },
+  "backupToastPathLabel": { "message": "📁 备份文件位置：" },
+  "backupToastTerminalLabel": { "message": "💻 在终端中打开：" },
+  "backupToastCopyCommandTitle": { "message": "点击复制" },
+  "unlockVaultSubmit": { "message": "解锁加密箱" },
+  "unlockRestoringSpinner": { "message": "恢复书签中..." },
+  "toastEnterPassword": { "message": "请输入密码" },
+  "toastUnlockSuccess": { "message": "解锁成功！书签已恢复到书签栏" },
+  "wrongPasswordAttempts": { "message": "❌ 密码错误（已输错 {count} 次）" },
+  "lockedForDuration": { "message": "，已锁定 {duration}" },
+  "durationMinutes": { "message": "{n} 分钟" },
+  "durationSeconds": { "message": "{n} 秒" },
+  "biometricSpinner": { "message": "验证中..." },
+  "useBiometricFaceId": { "message": "使用指纹/面容ID解锁" },
+  "toastBiometricUnlockOk": { "message": "指纹验证成功！书签已恢复" },
+  "toastBiometricRestoreFail": { "message": "指纹验证成功，但书签恢复失败，请使用密码" },
+  "toastBiometricCancelled": { "message": "已取消指纹验证" },
+  "toastBiometricFailed": { "message": "指纹验证失败，请使用密码" },
+  "vaultUnlockedTitle": { "message": "🔓 {name} 已解锁" },
+  "bookmarkCountInBar": { "message": "共 {count} 个书签（当前在书签栏可见）" },
+  "noBookmarksInFolder": { "message": "该文件夹下没有书签" },
+  "bookmarkUntitled": { "message": "无标题" },
+  "selectFolderPlaceholder": { "message": "-- 请选择文件夹 --" },
+  "toastSelectBookmarkFolder": { "message": "请选择书签文件夹" },
+  "toastPasswordMin4": { "message": "密码至少需要4位" },
+  "errPasswordMismatch": { "message": "两次密码不一致" },
+  "createVaultEncrypting": { "message": "加密并隐藏书签中..." },
+  "toastVaultCreatedOk": { "message": "保险箱已创建，书签已从书签栏隐藏！" },
+  "toastCreateFailedPrefix": { "message": "创建失败：" },
+  "createVaultBtn": { "message": "创建保险箱" },
+  "strengthPrefix": { "message": "密码强度：" },
+  "strengthVeryWeak": { "message": "极弱" },
+  "strengthWeak": { "message": "弱" },
+  "strengthFair": { "message": "一般" },
+  "strengthStrong": { "message": "强" },
+  "strengthVeryStrong": { "message": "极强" },
+  "hintPrefix": { "message": "💡 提示：" },
+  "noPasswordHintSet": { "message": "创建时未设置密码提示。" },
+  "toastEnterRecoveryKey": { "message": "请输入恢复密钥" },
+  "toastNewPasswordMin4": { "message": "新密码至少4位" },
+  "toastPasswordResetOk": { "message": "密码已重置！请保存新密钥" },
+  "errRecoveryKeyWrong": { "message": "恢复密钥错误，请检查" },
+  "toastResetFailed": { "message": "重置失败，请重试" },
+  "biometricNotSupported": { "message": "当前设备不支持生物识别" },
+  "biometricEnabledStatus": { "message": "指纹/面容ID 已启用 ✅" },
+  "btnDisableFingerprint": { "message": "禁用指纹识别" },
+  "promptDisableFingerprintPwd": { "message": "请输入当前密码以禁用指纹：" },
+  "toastFingerprintDisabled": { "message": "指纹识别已禁用" },
+  "btnEnableFingerprint": { "message": "启用指纹识别" },
+  "promptEnableFingerprintPwd": { "message": "请输入当前密码以启用指纹：" },
+  "toastFingerprintEnabled": { "message": "指纹识别已启用！" },
+  "toastCancelled": { "message": "已取消" },
+  "backupHintManualLong": { "message": "手动模式下，锁定书签时会提示选择保存位置，同时保留本地副本" },
+  "backupHintAutoLong": { "message": "自动模式下备份保存到下载文件夹的隐藏子目录（.bookmarkvault/backups）" },
+  "toastBackupSettingsSaved": { "message": "备份设置已保存" },
+  "lastBackupLine": { "message": "上次备份: {date} · {mode}" },
+  "backupModeManualShort": { "message": "手动模式" },
+  "backupModeAutoShort": { "message": "自动模式" },
+  "noBackupRecord": { "message": "暂无备份记录" },
+  "toastCommandCopied": { "message": "命令已复制到剪贴板" },
+  "toastFillAllPasswords": { "message": "请填写所有密码字段" },
+  "toastPasswordChangedOk": { "message": "密码已更改！请保存新密钥" },
+  "toastOldPasswordWrong": { "message": "当前密码错误" },
+  "toastChangePasswordFailed": { "message": "更改失败" },
+  "toastViewKeyFailed": { "message": "获取失败" },
+  "confirmDeleteVaultDanger": { "message": "确定要删除保险箱「{name}」吗？\n\n⚠️ 如果书签当前处于隐藏状态，删除保险箱后这些书签将永久丢失！\n\n建议先解锁保险箱再删除。" },
+  "toastVaultDeleted": { "message": "保险箱已删除" },
+  "exportSpinner": { "message": "导出中..." },
+  "toastBackupExportedTo": { "message": "备份已导出到选定位置" },
+  "promptExportWhenLocked": { "message": "保险箱当前处于锁定状态，请输入密码以导出备份：" },
+  "btnExportBackupLabel": { "message": "📥 导出备份到本地" },
+  "errDecryptFailed": { "message": "解密失败" },
+  "toastBackupExported": { "message": "备份已导出" },
+  "toastNoBackupYet": { "message": "暂无备份，请先锁定保险箱以创建备份" },
+  "exportFailedPrefix": { "message": "导出失败：" },
+  "readFileSpinner": { "message": "读取文件中..." },
+  "toastImportCancelled": { "message": "已取消导入" },
+  "readFileFailedPrefix": { "message": "读取文件失败：" },
+  "toastNoBookmarksInFile": { "message": "文件中没有找到书签" },
+  "importConfirmMessage": { "message": "从 \"{filename}\" 导入书签：\n\n📁 文件夹: {folderCount} 个\n🔗 书签: {bookmarkCount} 个\n\n将导入到当前保险箱文件夹「{folderName}」\n\n是否继续？" },
+  "importSpinner": { "message": "导入中..." },
+  "toastImportDone": { "message": "导入完成！{createdCount} 个书签，{folderCount} 个文件夹" },
+  "importFailedPrefix": { "message": "导入失败：" },
+  "btnImportBackupLabel": { "message": "📤 从 HTML 导入书签" },
+  "toastCopiedToClipboard": { "message": "已复制到剪贴板" },
+  "toastLanguageChanged": { "message": "语言已切换" },
+  "toastBackupLocationSet": { "message": "备份位置已设置" },
+  "settingsFailedPrefix": { "message": "设置失败：" },
+  "optionsPageTitle": { "message": "BookmarkVault 设置" },
+  "optionsSubtitle": { "message": "管理你的书签加密保险箱" },
+  "sectionOverview": { "message": "📊 概览" },
+  "statVaultCount": { "message": "保险箱数量" },
+  "statFolderCount": { "message": "保护的文件夹" },
+  "sectionAllVaults": { "message": "🏛️ 所有保险箱" },
+  "loadingText": { "message": "加载中..." },
+  "emptyVaultsOptions": { "message": "暂无保险箱，请在弹窗中创建" },
+  "sectionAbout": { "message": "ℹ️ 关于" },
+  "aboutBodyText": { "message": "使用 AES-GCM 256位加密（Web Crypto API），PBKDF2-SHA256 密钥派生（310,000次迭代），WebAuthn 生物识别认证。" },
+  "aboutWarningText": { "message": "⚠️ 重要提示：加密配置存储在浏览器本地。清除浏览器数据将导致所有保险箱配置丢失，但书签本身不受影响。" },
+  "createdOn": { "message": "创建于" },
+  "biometricOnTag": { "message": "指纹已启用" },
+  "btnDeleteShort": { "message": "删除" },
+  "confirmDeleteVaultOptions": { "message": "确定删除保险箱「{name}」吗？\n此操作仅删除加密配置，不会删除你的书签。" },
+  "toastVaultRemoved": { "message": "已删除" },
+  "badgeBiometricShort": { "message": "指纹" },
+  "lockOperationFailed": { "message": "锁定失败" },
+  "enableBiometricFailedPrefix": { "message": "启用失败：" }
+}

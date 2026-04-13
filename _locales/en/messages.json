@@ -1,0 +1,438 @@
+{
+  "extName": {
+    "message": "BookmarkVault - Encrypted Bookmark Vault"
+  },
+  "extDescription": {
+    "message": "Encrypt Chrome or Safari bookmarks: hidden when locked, restored when unlocked. (Safari: wrap with Xcode as a Safari Web Extension app.)"
+  },
+  "unsupportedTitle": {
+    "message": "Bookmarks API unavailable"
+  },
+  "unsupportedDesc": {
+    "message": "This browser does not expose the extension bookmarks API, or the version is too old. On macOS, convert this folder with Xcode’s Safari Web Extension template and install the resulting app; keep Safari updated. If you already installed in Safari, upgrade macOS/Safari and try again."
+  },
+  "createFirstVault": {
+    "message": "Create Your First Vault"
+  },
+  "noVaultsTitle": {
+    "message": "No Bookmark Vaults Yet"
+  },
+  "noVaultsDesc": {
+    "message": "Select a bookmark folder and set a password to protect it. Your bookmarks will only be accessible with the correct password."
+  },
+  "vaultName": {
+    "message": "Vault Name"
+  },
+  "selectFolder": {
+    "message": "Select Bookmark Folder"
+  },
+  "selectFolderHint": {
+    "message": "All bookmarks in this folder will be password protected"
+  },
+  "password": {
+    "message": "Password"
+  },
+  "confirmPassword": {
+    "message": "Confirm Password"
+  },
+  "passwordHint": {
+    "message": "Password Hint (shown when forgotten)"
+  },
+  "passwordHintTip": {
+    "message": "Don't include the actual password in the hint"
+  },
+  "createVault": {
+    "message": "Create Vault"
+  },
+  "unlock": {
+    "message": "Unlock"
+  },
+  "lock": {
+    "message": "Lock & Hide"
+  },
+  "viewBookmarks": {
+    "message": "View Bookmarks"
+  },
+  "manage": {
+    "message": "Manage"
+  },
+  "locked": {
+    "message": "Hidden"
+  },
+  "unlocked": {
+    "message": "Visible"
+  },
+  "tempLocked": {
+    "message": "Temporarily Locked"
+  },
+  "biometric": {
+    "message": "Biometric"
+  },
+  "useBiometric": {
+    "message": "Unlock with Biometrics"
+  },
+  "orEnterPassword": {
+    "message": "Or enter password"
+  },
+  "forgotPassword": {
+    "message": "Forgot password?"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "vaultUnlocked": {
+    "message": "Vault Unlocked"
+  },
+  "lockConfirmTitle": {
+    "message": "Lock & Hide Bookmarks"
+  },
+  "lockConfirmDesc": {
+    "message": "After locking, all bookmarks in this folder will disappear from the bookmark bar and be encrypted locally. They will be fully restored when unlocked."
+  },
+  "lockConfirmDesc1": {
+    "message": "After locking, "
+  },
+  "lockConfirmDesc2": {
+    "message": " all bookmarks in this folder will disappear from the bookmark bar and be encrypted locally."
+  },
+  "lockConfirmDesc3": {
+    "message": "They will be fully restored when unlocked."
+  },
+  "enterPasswordConfirm": {
+    "message": "Enter password to confirm"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "confirmLock": {
+    "message": "Confirm Lock & Hide"
+  },
+  "backupProtection": {
+    "message": "Backup Protection"
+  },
+  "backupAutoInfo": {
+    "message": "HTML backup will be automatically saved to Downloads folder when locking. Auto-updates when bookmarks change."
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "languageSystem": {
+    "message": "Follow System"
+  },
+  "languageZh": {
+    "message": "简体中文"
+  },
+  "languageEn": {
+    "message": "English"
+  },
+  "theme": {
+    "message": "Theme"
+  },
+  "themeSystem": {
+    "message": "Follow System"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "recoveryKey": {
+    "message": "Recovery Key"
+  },
+  "recoveryKeyTitle": {
+    "message": "Your Recovery Key"
+  },
+  "recoveryKeyWarning": {
+    "message": "Please save this recovery key immediately. You can use it to reset your password if forgotten. This key cannot be viewed again after closing."
+  },
+  "copyKey": {
+    "message": "Copy Key"
+  },
+  "keySaved": {
+    "message": "I have safely saved the key"
+  },
+  "passwordRecovery": {
+    "message": "Password Recovery"
+  },
+  "viewHint": {
+    "message": "View Hint"
+  },
+  "resetWithKey": {
+    "message": "Reset with Key"
+  },
+  "enterRecoveryKey": {
+    "message": "Enter recovery key"
+  },
+  "newPassword": {
+    "message": "New Password"
+  },
+  "resetPassword": {
+    "message": "Reset Password"
+  },
+  "changePassword": {
+    "message": "Change Password"
+  },
+  "currentPassword": {
+    "message": "Current Password"
+  },
+  "deleteVault": {
+    "message": "Delete Vault"
+  },
+  "dangerZone": {
+    "message": "Danger Zone"
+  },
+  "backupMode": {
+    "message": "Backup Mode"
+  },
+  "backupModeAuto": {
+    "message": "Auto - Save to hidden folder"
+  },
+  "backupModeManual": {
+    "message": "Manual - Choose save location"
+  },
+  "exportBackup": {
+    "message": "Export Backup"
+  },
+  "importBackup": {
+    "message": "Import from HTML"
+  },
+  "viewBackupPath": {
+    "message": "View Backup Path"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "error": {
+    "message": "Error"
+  },
+  "success": {
+    "message": "Success"
+  },
+  "warning": {
+    "message": "Warning"
+  },
+  "howToUse": {
+    "message": "How to Use"
+  },
+  "howToUseDesc": {
+    "message": "1. Select a bookmark folder to protect\\n2. After setting password, bookmarks will be encrypted and hidden\\n3. Unlock to restore visibility and access\\n4. Keep your recovery key safe for password reset"
+  },
+  "manageVault": {
+    "message": "Manage Vault"
+  },
+  "backupFolder": {
+    "message": "Backup Folder"
+  },
+  "terminalCommand": {
+    "message": "Terminal Command"
+  },
+  "clickToCopy": {
+    "message": "Click to copy to clipboard"
+  },
+  "uiSettings": {
+    "message": "UI Settings"
+  },
+  "backupAndImport": {
+    "message": "Backup & Import"
+  },
+  "chooseBackupLocation": {
+    "message": "Choose Backup Location"
+  },
+  "backupLocationHint": {
+    "message": "Select folder for bookmark backup files"
+  },
+  "autoBackupHint": {
+    "message": "Auto mode manages backups automatically"
+  },
+  "exportBackupHint": {
+    "message": "Export backup to your chosen location"
+  },
+  "importBackupHint": {
+    "message": "Restore bookmarks from HTML file"
+  },
+  "viewKeyHint": {
+    "message": "Enter current password to view key"
+  },
+  "newHintPlaceholder": {
+    "message": "New password hint (optional)"
+  },
+  "enterVaultPassword": {
+    "message": "Enter vault password"
+  },
+  "lockWarning": {
+    "message": "Too many failed attempts. Temporarily locked."
+  },
+  "lockWaitRetry": {
+    "message": "Please wait before retrying, or use recovery key to reset"
+  },
+  "keyOnlyOnce": {
+    "message": "Warning: This key is shown only once. Screenshot or save it securely."
+  },
+  "hintLabel": {
+    "message": "Password hint you set when creating:"
+  },
+  "recoveryKeyFormat": {
+    "message": "Format: XXXXXXXX-XXXXXXXX-... (your saved key)"
+  },
+  "setNewPassword": {
+    "message": "Set new password"
+  },
+  "enterNewPasswordAgain": {
+    "message": "Enter new password again"
+  },
+  "loadingFolders": {
+    "message": "Loading bookmark folders..."
+  },
+  "exampleWork": {
+    "message": "e.g. Work bookmarks, Private links"
+  },
+  "min6Chars": {
+    "message": "At least 6 characters"
+  },
+  "enterAgain": {
+    "message": "Enter password again"
+  },
+  "hintExample": {
+    "message": "e.g. My birthday + pet name (optional)"
+  },
+  "btnNewVaultTitle": { "message": "New vault" },
+  "btnSettingsTitle": { "message": "Settings" },
+  "backupManualModeLabel": { "message": "Manual backup mode:" },
+  "backupManualModeDesc": { "message": " When locking, you will be asked where to save the HTML backup; a local copy is kept." },
+  "backupAutoModeLabel": { "message": "Auto backup mode:" },
+  "toastEnterPasswordToLock": { "message": "Enter your password to confirm locking" },
+  "errPasswordWrong": { "message": "Incorrect password" },
+  "lockSpinnerPreparing": { "message": "Preparing backup..." },
+  "errReadBookmarkFolder": { "message": "Could not read bookmark folder" },
+  "lockSpinnerWaitingLocation": { "message": "Waiting for save location..." },
+  "lockSpinnerAutoSave": { "message": "Saving backup automatically..." },
+  "toastLockCancelledNoBackup": { "message": "Lock cancelled (no backup exported)" },
+  "errBackupExportPrefix": { "message": "Backup export failed: " },
+  "lockSpinnerEncrypting": { "message": "Encrypting and hiding bookmarks..." },
+  "errLockFailedPrefix": { "message": "Lock failed: " },
+  "toastLockedNoBookmarkChange": { "message": "Locked (bookmarks unchanged, backup skipped)" },
+  "toastLockedBookmarksHidden": { "message": "Locked; bookmarks removed from the bar" },
+  "backupToastLockedTitle": { "message": "✓ Locked; bookmarks hidden" },
+  "backupToastPathLabel": { "message": "📁 Backup file location:" },
+  "backupToastTerminalLabel": { "message": "💻 Open in Terminal:" },
+  "backupToastCopyCommandTitle": { "message": "Click to copy" },
+  "unlockVaultSubmit": { "message": "Unlock vault" },
+  "unlockRestoringSpinner": { "message": "Restoring bookmarks..." },
+  "toastEnterPassword": { "message": "Please enter your password" },
+  "toastUnlockSuccess": { "message": "Unlocked! Bookmarks restored to the bar" },
+  "wrongPasswordAttempts": { "message": "❌ Wrong password ({count} failed attempts)" },
+  "lockedForDuration": { "message": ". Locked for {duration}" },
+  "durationMinutes": { "message": "{n} min" },
+  "durationSeconds": { "message": "{n} sec" },
+  "biometricSpinner": { "message": "Verifying..." },
+  "useBiometricFaceId": { "message": "Unlock with Touch ID / Face ID" },
+  "toastBiometricUnlockOk": { "message": "Biometric verification succeeded. Bookmarks restored" },
+  "toastBiometricRestoreFail": { "message": "Biometrics OK, but bookmark restore failed. Use password" },
+  "toastBiometricCancelled": { "message": "Biometric verification cancelled" },
+  "toastBiometricFailed": { "message": "Biometric verification failed. Use password" },
+  "vaultUnlockedTitle": { "message": "🔓 {name} unlocked" },
+  "bookmarkCountInBar": { "message": "{count} bookmarks (visible in bar)" },
+  "noBookmarksInFolder": { "message": "No bookmarks in this folder" },
+  "bookmarkUntitled": { "message": "Untitled" },
+  "selectFolderPlaceholder": { "message": "-- Select a folder --" },
+  "toastSelectBookmarkFolder": { "message": "Please select a bookmark folder" },
+  "toastPasswordMin4": { "message": "Password must be at least 4 characters" },
+  "errPasswordMismatch": { "message": "Passwords do not match" },
+  "createVaultEncrypting": { "message": "Encrypting and hiding bookmarks..." },
+  "toastVaultCreatedOk": { "message": "Vault created; bookmarks hidden from the bar" },
+  "toastCreateFailedPrefix": { "message": "Create failed: " },
+  "createVaultBtn": { "message": "Create vault" },
+  "strengthPrefix": { "message": "Password strength: " },
+  "strengthVeryWeak": { "message": "Very weak" },
+  "strengthWeak": { "message": "Weak" },
+  "strengthFair": { "message": "Fair" },
+  "strengthStrong": { "message": "Strong" },
+  "strengthVeryStrong": { "message": "Very strong" },
+  "hintPrefix": { "message": "💡 Hint: " },
+  "noPasswordHintSet": { "message": "No hint was set when this vault was created." },
+  "toastEnterRecoveryKey": { "message": "Please enter the recovery key" },
+  "toastNewPasswordMin4": { "message": "New password must be at least 4 characters" },
+  "toastPasswordResetOk": { "message": "Password reset. Save your new recovery key" },
+  "errRecoveryKeyWrong": { "message": "Invalid recovery key" },
+  "toastResetFailed": { "message": "Reset failed. Try again" },
+  "biometricNotSupported": { "message": "Biometrics not available on this device" },
+  "biometricEnabledStatus": { "message": "Touch ID / Face ID enabled ✓" },
+  "btnDisableFingerprint": { "message": "Disable fingerprint unlock" },
+  "promptDisableFingerprintPwd": { "message": "Enter your current password to disable fingerprint unlock:" },
+  "toastFingerprintDisabled": { "message": "Fingerprint unlock disabled" },
+  "btnEnableFingerprint": { "message": "Enable fingerprint unlock" },
+  "promptEnableFingerprintPwd": { "message": "Enter your current password to enable fingerprint unlock:" },
+  "toastFingerprintEnabled": { "message": "Fingerprint unlock enabled" },
+  "toastCancelled": { "message": "Cancelled" },
+  "backupHintManualLong": { "message": "In manual mode, locking will ask for a save location and keep a local copy" },
+  "backupHintAutoLong": { "message": "Auto mode saves backups under Downloads/.bookmarkvault/backups" },
+  "toastBackupSettingsSaved": { "message": "Backup settings saved" },
+  "lastBackupLine": { "message": "Last backup: {date} · {mode}" },
+  "backupModeManualShort": { "message": "Manual" },
+  "backupModeAutoShort": { "message": "Auto" },
+  "noBackupRecord": { "message": "No backups yet" },
+  "toastCommandCopied": { "message": "Command copied to clipboard" },
+  "toastFillAllPasswords": { "message": "Fill in all password fields" },
+  "toastPasswordChangedOk": { "message": "Password changed. Save your new recovery key" },
+  "toastOldPasswordWrong": { "message": "Current password is incorrect" },
+  "toastChangePasswordFailed": { "message": "Could not change password" },
+  "toastViewKeyFailed": { "message": "Could not retrieve key" },
+  "confirmDeleteVaultDanger": { "message": "Delete vault \"{name}\"?\n\n⚠️ If bookmarks are still hidden, deleting the vault will permanently lose those bookmarks.\n\nUnlock the vault first if you need those links." },
+  "toastVaultDeleted": { "message": "Vault deleted" },
+  "exportSpinner": { "message": "Exporting..." },
+  "toastBackupExportedTo": { "message": "Backup saved to the chosen location" },
+  "promptExportWhenLocked": { "message": "This vault is locked. Enter your password to export a backup:" },
+  "btnExportBackupLabel": { "message": "📥 Export backup" },
+  "errDecryptFailed": { "message": "Decryption failed" },
+  "toastBackupExported": { "message": "Backup exported" },
+  "toastNoBackupYet": { "message": "No backup yet. Lock the vault once to create one" },
+  "exportFailedPrefix": { "message": "Export failed: " },
+  "readFileSpinner": { "message": "Reading file..." },
+  "toastImportCancelled": { "message": "Import cancelled" },
+  "readFileFailedPrefix": { "message": "Could not read file: " },
+  "toastNoBookmarksInFile": { "message": "No bookmarks found in this file" },
+  "importConfirmMessage": { "message": "Import from \"{filename}\":\n\n📁 Folders: {folderCount}\n🔗 Bookmarks: {bookmarkCount}\n\nTarget folder: \"{folderName}\"\n\nContinue?" },
+  "importSpinner": { "message": "Importing..." },
+  "toastImportDone": { "message": "Import complete: {createdCount} bookmarks, {folderCount} folders" },
+  "importFailedPrefix": { "message": "Import failed: " },
+  "btnImportBackupLabel": { "message": "📤 Import from HTML" },
+  "toastCopiedToClipboard": { "message": "Copied to clipboard" },
+  "toastLanguageChanged": { "message": "Language updated" },
+  "toastBackupLocationSet": { "message": "Backup location saved" },
+  "settingsFailedPrefix": { "message": "Could not save: " },
+  "optionsPageTitle": { "message": "BookmarkVault Settings" },
+  "optionsSubtitle": { "message": "Manage your encrypted bookmark vaults" },
+  "sectionOverview": { "message": "📊 Overview" },
+  "statVaultCount": { "message": "Vaults" },
+  "statFolderCount": { "message": "Protected folders" },
+  "sectionAllVaults": { "message": "🏛️ All vaults" },
+  "loadingText": { "message": "Loading..." },
+  "emptyVaultsOptions": { "message": "No vaults yet. Create one from the extension popup." },
+  "sectionAbout": { "message": "ℹ️ About" },
+  "aboutBodyText": { "message": "AES-GCM 256-bit encryption (Web Crypto API), PBKDF2-SHA256 key derivation (310,000 iterations), WebAuthn biometrics." },
+  "aboutWarningText": { "message": "⚠️ Vault data is stored locally in the browser. Clearing site data removes vault settings; your bookmarks in the browser are separate." },
+  "createdOn": { "message": "Created" },
+  "biometricOnTag": { "message": "Biometric on" },
+  "btnDeleteShort": { "message": "Delete" },
+  "confirmDeleteVaultOptions": { "message": "Delete vault \"{name}\"?\nThis only removes vault settings, not your bookmarks." },
+  "toastVaultRemoved": { "message": "Removed" },
+  "badgeBiometricShort": { "message": "Bio" },
+  "lockOperationFailed": { "message": "Lock failed" },
+  "enableBiometricFailedPrefix": { "message": "Could not enable: " }
+}

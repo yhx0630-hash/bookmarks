@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookmarkVault 设置</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0f1117;
+      --bg2: #1a1d27;
+      --bg3: #242838;
+      --border: #2e3347;
+      --accent: #6c63ff;
+      --accent2: #8b83ff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --text3: #64748b;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 14px;
+      min-height: 100vh;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 40px 24px; }
+    .header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    h1 { font-size: 22px; font-weight: 700; }
+    .subtitle { font-size: 13px; color: var(--text3); margin-top: 2px; }
+
+    .section {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-body { padding: 20px; }
+
+    .vault-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .vault-row:last-child { border-bottom: none; }
+    .vault-row-info h4 { font-size: 14px; margin-bottom: 3px; }
+    .vault-row-info p { font-size: 12px; color: var(--text3); }
+    .vault-row-actions { display: flex; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 8px; border: none;
+      cursor: pointer; font-size: 13px; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #8b5cf6); color: white; }
+    .btn-secondary { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger:hover { background: rgba(239,68,68,0.25); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .info-label { font-size: 12px; color: var(--text3); margin-bottom: 6px; }
+    .info-value { font-size: 18px; font-weight: 700; color: var(--accent2); }
+
+    .empty-vaults {
+      text-align: center; padding: 30px;
+      color: var(--text3); font-size: 13px;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 18px;
+      font-size: 13px; opacity: 0;
+      transition: opacity 0.3s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+    .toast.success { border-color: var(--success); color: #86efac; }
+    .toast.error { border-color: var(--danger); color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">🔐</div>
+      <div>
+        <h1 data-i18n="optionsPageTitle">BookmarkVault</h1>
+        <div class="subtitle" data-i18n="optionsSubtitle">—</div>
+      </div>
+    </div>
+
+    <!-- 统计 -->
+    <div class="section">
+      <div class="section-header" data-i18n="sectionOverview">📊</div>
+      <div class="section-body">
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-label" data-i18n="statVaultCount">—</div>
+            <div class="info-value" id="statVaults">--</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label" data-i18n="statFolderCount">—</div>
+            <div class="info-value" id="statFolders">--</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 所有保险箱 -->
+    <div class="section">
+      <div class="section-header" data-i18n="sectionAllVaults">🏛️</div>
+      <div class="section-body" id="allVaults">
+        <div class="empty-vaults" data-i18n="loadingText">…</div>
+      </div>
+    </div>
+
+    <!-- 关于 -->
+    <div class="section">
+      <div class="section-header" data-i18n="sectionAbout">ℹ️</div>
+      <div class="section-body" style="font-size:13px; color:var(--text2); line-height:1.8;">
+        <p><strong>BookmarkVault v1.1</strong></p>
+        <p data-i18n="aboutBodyText">—</p>
+        <br>
+        <p style="color:var(--text3);" data-i18n="aboutWarningText">—</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="ext-bridge.js"></script>
+  <script src="crypto.js"></script>
+  <script src="storage.js"></script>
+  <script src="bookmarks.js"></script>
+  <script src="vault.js"></script>
+  <script src="i18n.js"></script>
+  <script>
+    async function loadAll() {
+      const vaults = await VaultManager.listVaults();
+      
+      document.getElementById('statVaults').textContent = vaults.length;
+      document.getElementById('statFolders').textContent = new Set(vaults.map(v => v.folderId)).size;
+
+      const container = document.getElementById('allVaults');
+      if (vaults.length === 0) {
+        container.innerHTML = `<div class="empty-vaults">${escHtml(t('emptyVaultsOptions'))}</div>`;
+        return;
+      }
+
+      const locale = I18n.currentLang === 'zh' ? 'zh-CN' : 'en-US';
+      container.innerHTML = '';
+      for (const vault of vaults) {
+        const row = document.createElement('div');
+        row.className = 'vault-row';
+        const date = new Date(vault.createdAt).toLocaleDateString(locale);
+        const bio = vault.webAuthnEnabled ? ` · 👆 ${t('biometricOnTag')}` : '';
+        row.innerHTML = `
+          <div class="vault-row-info">
+            <h4>🔐 ${escHtml(vault.vaultName)}</h4>
+            <p>📁 ${escHtml(vault.folderName)}${bio} · ${t('createdOn')} ${date}</p>
+          </div>
+          <div class="vault-row-actions">
+            <button class="btn btn-danger btn-sm" data-id="${vault.id}" onclick="deleteVault('${vault.id}', ${JSON.stringify(vault.vaultName)})">${escHtml(t('btnDeleteShort'))}</button>
+          </div>
+        `;
+        container.appendChild(row);
+      }
+    }
+
+    async function deleteVault(id, name) {
+      if (!confirm(tf('confirmDeleteVaultOptions', { name }))) return;
+      await Storage.deleteVault(id);
+      showToast(t('toastVaultRemoved'), 'success');
+      await loadAll();
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast show ${type}`;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = 'toast'; }, 2500);
+    }
+
+    (async function init() {
+      await I18n.init();
+      I18n.applyToDOM();
+      document.title = t('optionsPageTitle');
+      document.documentElement.lang = I18n.currentLang === 'zh' ? 'zh-CN' : 'en';
+      await loadAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookmarkVault</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    /* 系统暗色主题（默认）- 纯黑极客风 */
+    :root {
+      --bg: #000000;
+      --bg2: #0a0a0a;
+      --bg3: #141414;
+      --border: #2a2a2a;
+      --accent: #ffffff;
+      --accent2: #e0e0e0;
+      --success: #007AFF;
+      --warning: #ffaa00;
+      --danger: #ff3333;
+      --text: #ffffff;
+      --text2: #a0a0a0;
+      --text3: #666666;
+      --glow: 0 0 10px rgba(0, 122, 255, 0.3);
+    }
+
+    /* 系统亮色主题 - 纯白极客风 */
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --bg2: #f5f5f5;
+        --bg3: #e8e8e8;
+        --border: #d0d0d0;
+        --accent: #000000;
+        --accent2: #222222;
+        --success: #007AFF;
+        --warning: #aa6600;
+        --danger: #cc0000;
+        --text: #000000;
+        --text2: #444444;
+        --text3: #666666;
+        --glow: 0 0 10px rgba(0, 122, 255, 0.2);
+      }
+    }
+
+    body {
+      width: 400px;
+      min-height: 500px;
+      max-height: 600px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 14px;
+      overflow-y: auto;
+    }
+
+    /* 滚动条 */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* 头部 */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .logo-icon {
+      width: 28px; height: 28px;
+      background: var(--text);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      color: var(--bg);
+    }
+    .logo span { color: var(--text2); }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 30px; height: 30px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover { background: var(--border); border-color: var(--accent); }
+
+    /* 主内容 */
+    .content { padding: 16px 20px; }
+
+    /* 视图切换 */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* 无保险箱空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+    .empty-state h3 {
+      color: var(--text2);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .empty-state p {
+      color: var(--text3);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* 按钮 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      box-shadow: var(--glow);
+      font-weight: 600;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg3);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--text); background: var(--bg3); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+    .btn-success {
+      background: rgba(0, 122, 255, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(0, 122, 255, 0.35);
+    }
+    .btn-success:hover { background: rgba(0, 122, 255, 0.22); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+    /* 保险箱列表 */
+    .vault-list { display: flex; flex-direction: column; gap: 10px; }
+    .vault-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      transition: all 0.2s;
+    }
+    .vault-card:hover { border-color: var(--text2); }
+    .vault-card.unlocked { 
+      border-color: var(--success); 
+      background: rgba(0, 122, 255, 0.08); 
+    }
+    .vault-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .vault-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .vault-icon { font-size: 16px; }
+    .vault-name { font-size: 14px; }
+    .vault-folder {
+      font-size: 12px;
+      color: var(--text3);
+      margin-bottom: 10px;
+    }
+    .vault-badges { display: flex; gap: 6px; margin-bottom: 10px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .badge-locked { background: rgba(255, 51, 51, 0.12); color: var(--danger); }
+    .badge-unlocked { background: rgba(0, 122, 255, 0.12); color: var(--success); }
+    .badge-biometric { background: rgba(128, 128, 128, 0.15); color: var(--text2); }
+    .vault-actions { display: flex; gap: 8px; }
+
+    /* 输入框 */
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: var(--text); }
+    .form-input.error { border-color: var(--danger); }
+    .form-input::placeholder { color: var(--text2); opacity: 0.8; }
+    .input-wrapper { position: relative; }
+    .input-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: var(--text3);
+      font-size: 11px;
+      font-weight: 500;
+      user-select: none;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .input-toggle:hover { color: var(--text2); }
+    .form-hint {
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .form-error {
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 4px;
+    }
+
+    /* 解锁面板 */
+    .unlock-panel {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .unlock-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .vault-lock-icon {
+      font-size: 24px;
+    }
+    .unlock-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .unlock-folder {
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    /* 错误提示 */
+    .attempt-warning {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--warning);
+      margin-bottom: 12px;
+      display: none;
+    }
+    .attempt-warning.visible { display: block; }
+    .lock-warning {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--danger);
+      text-align: center;
+      display: none;
+    }
+    .lock-warning.visible { display: block; }
+    .countdown { font-size: 20px; font-weight: 700; color: var(--danger); margin: 6px 0; }
+
+    /* 指纹按钮 */
+    .biometric-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      margin-bottom: 12px;
+    }
+    .biometric-btn:hover { background: var(--bg2); border-color: var(--text2); }
+    .biometric-icon { font-size: 20px; }
+
+    /* 分隔线 */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      color: var(--text3);
+      font-size: 12px;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* 链接 */
+    .link {
+      color: var(--text2);
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .link:hover { color: var(--text); border-bottom-color: var(--text); }
+
+    /* 成功状态 */
+    .success-banner {
+      background: rgba(0, 122, 255, 0.08);
+      border: 1px solid rgba(0, 122, 255, 0.3);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--success);
+    }
+
+    /* 已解锁书签区 */
+    .bookmark-section {
+      margin-top: 8px;
+    }
+    .bookmark-count {
+      font-size: 12px;
+      color: var(--text3);
+      margin-bottom: 10px;
+    }
+    .bookmark-list {
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bookmark-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .bookmark-item:hover { border-color: var(--text2); background: var(--bg3); }
+    .bookmark-favicon {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .bookmark-info { flex: 1; min-width: 0; }
+    .bookmark-title {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bookmark-url {
+      font-size: 11px;
+      color: var(--text3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 恢复密钥展示 */
+    .recovery-key-box {
+      background: var(--bg2);
+      border: 1px dashed var(--text2);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .recovery-key-text {
+      font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+      font-size: 13px;
+      color: var(--text);
+      letter-spacing: 1px;
+      word-break: break-all;
+      line-height: 1.8;
+    }
+    .copy-btn {
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    /* 弹窗覆盖层 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.visible { display: flex; }
+    .modal {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      width: 360px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* 密码强度 */
+    .strength-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .strength-text { font-size: 11px; margin-top: 4px; }
+
+    /* 标签页 */
+    .tabs {
+      display: flex;
+      background: var(--bg3);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      flex: 1;
+      padding: 8px;
+      text-align: center;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text3);
+      transition: all 0.2s;
+    }
+    .tab.active {
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* 加载动画 */
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 200;
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #toast.success { border-color: var(--success); color: var(--success); }
+    #toast.error { border-color: var(--danger); color: var(--danger); }
+    #toast.warning { border-color: var(--warning); color: var(--warning); }
+  </style>
+</head>
+<body>
+  <!-- 头部 -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">B</div>
+      <span>Bookmark<span>Vault</span></span>
+    </div>
+    <div class="header-actions">
+      <div class="icon-btn" id="btnAddVault" data-i18n-attr="title" data-i18n="btnNewVaultTitle">＋</div>
+      <div class="icon-btn" id="btnOpenOptions" data-i18n-attr="title" data-i18n="btnSettingsTitle">@</div>
+    </div>
+  </div>
+
+  <!-- 主内容 -->
+  <div class="content">
+
+    <!-- 视图：当前浏览器不支持书签 API（旧版 Safari 等） -->
+    <div id="viewUnsupported" class="view">
+      <div class="empty-state">
+        <div class="empty-icon">!</div>
+        <h3 data-i18n="unsupportedTitle">无法使用书签功能</h3>
+        <p data-i18n="unsupportedDesc" style="text-align:left;"></p>
+      </div>
+    </div>
+
+    <!-- 视图：空状态 -->
+    <div id="viewEmpty" class="view">
+      <div class="empty-state">
+        <div class="empty-icon">[]</div>
+        <h3 data-i18n="noVaultsTitle">还没有书签加密箱</h3>
+        <p data-i18n="noVaultsDesc">选择一个书签文件夹，为它设置密码保护。你的书签链接将只有输入正确密码才能访问。</p>
+        <button class="btn btn-primary" id="btnCreateFirst" data-i18n="createFirstVault">
+          ＋ 创建第一个加密箱
+        </button>
+      </div>
+    </div>
+
+    <!-- 视图：保险箱列表 -->
+    <div id="viewList" class="view">
+      <div class="vault-list" id="vaultList"></div>
+    </div>
+
+    <!-- 视图：解锁单个加密箱 -->
+    <div id="viewUnlock" class="view">
+      <div class="unlock-panel">
+        <div class="unlock-title">
+          <div class="vault-lock-icon" id="unlockIcon">[L]</div>
+          <div>
+            <div class="unlock-name" id="unlockName"></div>
+            <div class="unlock-folder" id="unlockFolder"></div>
+          </div>
+        </div>
+
+        <!-- 指纹按钮（有指纹时显示） -->
+        <button class="biometric-btn" id="btnBiometric" style="display:none">
+          <span class="biometric-icon">*</span>
+          <span data-i18n="useBiometric">使用生物识别解锁</span>
+        </button>
+        <div class="divider" id="biometricDivider" style="display:none" data-i18n="orEnterPassword">或输入密码</div>
+
+        <!-- 锁定警告 -->
+        <div class="lock-warning" id="lockWarning">
+          <div>[L] <span data-i18n="lockWarning">密码输错次数过多，已临时锁定</span></div>
+          <div class="countdown" id="lockCountdown">--:--</div>
+          <div data-i18n="lockWaitRetry">请等待后重试，或使用恢复密钥重置密码</div>
+        </div>
+
+        <!-- 尝试警告 -->
+        <div class="attempt-warning" id="attemptWarning"></div>
+
+        <!-- 密码输入 -->
+        <div class="form-group" id="passwordGroup">
+          <label class="form-label" data-i18n="password">密码</label>
+          <div class="input-wrapper">
+            <input type="password" class="form-input" id="unlockPassword" data-i18n-attr="placeholder" data-i18n="enterVaultPassword" placeholder="输入加密箱密码" autocomplete="off">
+            <span class="input-toggle" id="toggleUnlockPwd" data-i18n="show">show</span>
+          </div>
+          <div class="form-hint" id="unlockHint"></div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btnUnlock" data-i18n="unlock">解锁加密箱</button>
+
+        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+          <span class="link" id="btnForgotPassword" data-i18n="forgotPassword">忘记密码？</span>
+          <span class="link" id="btnBackToList" data-i18n="back">返回</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 视图：已解锁书签 -->
+    <div id="viewBookmarks" class="view">
+      <div class="success-banner">
+        <span>[OK]</span>
+        <span id="unlockedVaultName" data-i18n="vaultUnlocked">加密箱已解锁</span>
+      </div>
+      <div class="bookmark-section">
+        <div class="bookmark-count" id="bookmarkCount"></div>
+        <div class="bookmark-list" id="bookmarkList"></div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn btn-danger btn-sm" id="btnLockVaultFromBookmarks" data-i18n="lock">[L] 锁定隐藏</button>
+        <button class="btn btn-secondary btn-sm" id="btnManageVault" data-i18n="manage">@ 管理</button>
+        <button class="btn btn-secondary btn-sm" id="btnBackFromBookmarks" data-i18n="back">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：创建加密箱 -->
+  <div class="modal-overlay" id="modalCreate">
+    <div class="modal">
+      <div class="modal-title" data-i18n="createVault">创建加密箱</div>
+      
+      <!-- 使用说明 -->
+      <div class="info-box" style="background: rgba(0,122,255,0.08); border: 1px solid rgba(0,122,255,0.25); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;">
+        <div style="font-size: 12px; font-weight: 600; color: var(--success); margin-bottom: 8px;" data-i18n="howToUse">使用说明</div>
+        <div style="font-size: 12px; color: var(--text2); line-height: 1.7; white-space: pre-line;" data-i18n="howToUseDesc">1. 选择一个书签文件夹进行保护
+2. 设置密码后，该文件夹的书签将被加密隐藏
+3. 解锁后书签恢复显示，可正常访问
+4. 请妥善保存恢复密钥，用于密码重置</div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" data-i18n="selectFolder">选择要保护的书签文件夹</label>
+        <select class="form-input" id="createFolder">
+          <option value="" data-i18n="loadingFolders">-- 加载书签文件夹中... --</option>
+        </select>
+        <div class="form-hint" data-i18n="selectFolderHint">选择后，该文件夹下所有书签将受密码保护</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="password">密码</label>
+        <div class="input-wrapper">
+          <input type="password" class="form-input" id="createPassword" data-i18n-attr="placeholder" data-i18n="min6Chars" placeholder="至少6位字符">
+          <span class="input-toggle" id="toggleCreatePwd" data-i18n="show">显示</span>
+        </div>
+        <div class="strength-bar">
+          <div class="strength-fill" id="strengthFill" style="width:0"></div>
+        </div>
+        <div class="strength-text" id="strengthText"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="confirmPassword">确认密码</label>
+        <div class="input-wrapper">
+          <input type="password" class="form-input" id="createPasswordConfirm" data-i18n-attr="placeholder" data-i18n="enterAgain" placeholder="Enter password again">
+          <span class="input-toggle" id="toggleCreatePwdConfirm" data-i18n="show">show</span>
+        </div>
+        <div class="form-error" id="createPasswordError"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="passwordHint">密码提示（忘记密码时显示）</label>
+        <input type="text" class="form-input" id="createHint" data-i18n-attr="placeholder" data-i18n="hintExample" placeholder="e.g. My birthday + pet name (optional)">
+        <div class="form-hint" data-i18n="passwordHintTip">Don't include the actual password in the hint</div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelCreate" style="flex:1" data-i18n="cancel">Cancel</button>
+        <button class="btn btn-primary" id="btnConfirmCreate" style="flex:2" data-i18n="createVault">Create Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：恢复密钥 -->
+  <div class="modal-overlay" id="modalRecoveryKey">
+    <div class="modal">
+      <div class="modal-title" data-i18n="recoveryKeyTitle">你的恢复密钥</div>
+      <p style="font-size:13px; color:var(--text2); margin-bottom:12px; line-height:1.6;" data-i18n="recoveryKeyWarning">
+        请立即保存这个恢复密钥。如果忘记密码，可以用它重置。关闭后无法再次查看此密钥。
+      </p>
+      <div class="recovery-key-box">
+        <div class="recovery-key-text" id="recoveryKeyDisplay"></div>
+      </div>
+      <button class="btn btn-secondary btn-sm copy-btn btn-block" id="btnCopyKey" data-i18n="copyKey">复制密钥</button>
+      <div style="margin-top:12px; padding:10px; background:rgba(239,68,68,0.12); border-radius:10px; font-size:12px; color:var(--danger); border:1px solid rgba(239,68,68,0.3);" data-i18n="keyOnlyOnce">警告：此密钥只显示一次，请截图或记录到安全的地方。</div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-block" id="btnCloseRecovery" data-i18n="keySaved">我已安全保存密钥</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：忘记密码 / 恢复密钥重置 -->
+  <div class="modal-overlay" id="modalForgot">
+    <div class="modal">
+      <div class="modal-title" data-i18n="passwordRecovery">密码恢复</div>
+      <div class="tabs">
+        <div class="tab active" id="tabHint" onclick="switchForgotTab('hint')" data-i18n="viewHint">查看提示</div>
+        <div class="tab" id="tabReset" onclick="switchForgotTab('reset')" data-i18n="resetWithKey">使用密钥重置</div>
+      </div>
+
+      <!-- 提示标签 -->
+      <div id="forgotTabHint">
+        <p style="font-size:13px; color:var(--text2); margin-bottom:12px;" data-i18n="hintLabel">你在创建时设置的密码提示：</p>
+        <div style="background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:14px; min-height:50px;">
+          <p id="hintDisplay" style="color:var(--text); font-size:14px; line-height:1.6;"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary btn-block" id="btnCloseForgot" data-i18n="close">关闭</button>
+        </div>
+      </div>
+
+      <!-- 重置标签 -->
+      <div id="forgotTabReset" style="display:none">
+        <div class="form-group">
+          <label class="form-label" data-i18n="enterRecoveryKey">输入恢复密钥</label>
+          <input type="text" class="form-input" id="recoveryKeyInput" 
+                 data-i18n-attr="placeholder" data-i18n="enterRecoveryKey"
+                 placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX-..."
+                 style="font-family:monospace; font-size:12px;">
+          <div class="form-hint" data-i18n="recoveryKeyFormat">格式：XXXXXXXX-XXXXXXXX-... (保存时的密钥)</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="newPassword">新密码</label>
+          <div class="input-wrapper">
+            <input type="password" class="form-input" id="newPasswordReset" data-i18n-attr="placeholder" data-i18n="setNewPassword" placeholder="设置新密码">
+            <span class="input-toggle" id="toggleNewPwdReset" data-i18n="show">show</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="confirmPassword">确认新密码</label>
+          <input type="password" class="form-input" id="newPasswordResetConfirm" data-i18n-attr="placeholder" data-i18n="enterNewPasswordAgain" placeholder="再次输入新密码">
+          <div class="form-error" id="resetPasswordError"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="btnCancelReset" style="flex:1" data-i18n="cancel">取消</button>
+          <button class="btn btn-primary" id="btnConfirmReset" style="flex:2" data-i18n="resetPassword">重置密码</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：锁定确认（需要密码） -->
+  <div class="modal-overlay" id="modalLockConfirm">
+    <div class="modal">
+      <div class="modal-title" data-i18n="lockConfirmTitle">锁定并隐藏书签</div>
+      <p style="font-size:13px; color:var(--text2); margin-bottom:14px; line-height:1.6;">
+        <span data-i18n="lockConfirmDesc1">锁定后，</span><strong style="color:var(--text)">「<span id="lockConfirmName"></span>」</strong> <span data-i18n="lockConfirmDesc2">文件夹下的所有书签将从书签栏消失，加密存储在本地。</span><br>
+        <span style="color:var(--text2);" data-i18n="lockConfirmDesc3">解锁后书签将完整恢复。</span>
+      </p>
+      <div id="lockBackupInfo" style="background:rgba(0,122,255,0.1); border:1px solid rgba(0,122,255,0.3); border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:var(--success);">
+        <strong data-i18n="backupProtection">备份保护：</strong><span data-i18n="backupAutoInfo">锁定后会自动保存 HTML 备份到下载文件夹，书签变更时自动更新。</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="enterPasswordConfirm">输入密码确认</label>
+        <div class="input-wrapper">
+          <input type="password" class="form-input" id="lockConfirmPwd" data-i18n-attr="placeholder" data-i18n="enterVaultPassword" placeholder="加密箱密码" autocomplete="off">
+          <span class="input-toggle" id="toggleLockPwd" data-i18n="show">显示</span>
+        </div>
+        <div class="form-error" id="lockConfirmError"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelLock" style="flex:1" data-i18n="cancel">取消</button>
+        <button class="btn btn-danger" id="btnConfirmLock" style="flex:2" data-i18n="confirmLock">确认锁定隐藏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：管理加密箱 -->
+  <div class="modal-overlay" id="modalManage">
+    <div class="modal">
+      <div class="modal-title" data-i18n="manageVault">管理加密箱</div>
+      
+      <!-- 使用说明 -->
+      <div class="info-box" style="background: rgba(0,122,255,0.08); border: 1px solid rgba(0,122,255,0.25); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;">
+        <div style="font-size: 12px; font-weight: 600; color: var(--success); margin-bottom: 8px;" data-i18n="howToUse">使用说明</div>
+        <div style="font-size: 12px; color: var(--text2); line-height: 1.7; white-space: pre-line;" data-i18n="howToUseDesc">1. 选择一个书签文件夹进行保护
+2. 设置密码后，该文件夹的书签将被加密隐藏
+3. 解锁后书签恢复显示，可正常访问
+4. 请妥善保存恢复密钥，用于密码重置</div>
+      </div>
+      
+      <div id="manageContent">
+        <!-- 动态内容 -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="changePassword">更改密码</label>
+          <div class="input-wrapper">
+            <input type="password" class="form-input" id="manageOldPwd" data-i18n-attr="placeholder" data-i18n="currentPassword" placeholder="当前密码">
+            <span class="input-toggle" id="toggleManageOld" data-i18n="show">show</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="input-wrapper">
+            <input type="password" class="form-input" id="manageNewPwd" data-i18n-attr="placeholder" data-i18n="newPassword" placeholder="新密码">
+            <span class="input-toggle" id="toggleManageNew" data-i18n="show">显示</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="password" class="form-input" id="manageNewPwdConfirm" data-i18n-attr="placeholder" data-i18n="confirmPassword" placeholder="确认新密码">
+          <div class="form-error" id="managePwdError"></div>
+        </div>
+        <div class="form-group">
+          <input type="text" class="form-input" id="manageHint" data-i18n-attr="placeholder" data-i18n="newHintPlaceholder" placeholder="新的密码提示（可选）">
+        </div>
+        <button class="btn btn-secondary btn-block btn-sm" id="btnChangePassword" data-i18n="changePassword">Change Password</button>
+
+        <div class="divider" data-i18n="biometric">指纹/生物识别</div>
+        <div id="biometricManageArea">
+          <!-- 动态内容 -->
+        </div>
+
+        <div class="divider" data-i18n="recoveryKey">恢复密钥</div>
+        <div class="form-group">
+          <div class="input-wrapper">
+            <input type="password" class="form-input" id="manageViewKeyPwd" data-i18n-attr="placeholder" data-i18n="viewKeyHint" placeholder="输入当前密码查看密钥">
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-block btn-sm" id="btnViewKey" data-i18n="recoveryKey">查看恢复密钥</button>
+
+        <div class="divider" data-i18n="backupMode">备份设置</div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="backupMode">备份模式</label>
+          <select class="form-input" id="backupModeSelect">
+            <option value="auto" data-i18n="backupModeAuto">自动模式 - 保存到隐藏文件夹</option>
+            <option value="manual" data-i18n="backupModeManual">手动模式 - 保存到自选位置</option>
+          </select>
+          <div class="form-hint" id="backupModeHint" style="margin-top:6px;" data-i18n="autoBackupHint">
+            自动模式下备份自动管理，无需手动操作
+          </div>
+        </div>
+        <div id="manualBackupSection" style="display:none;">
+          <button class="btn btn-secondary btn-block btn-sm" id="btnChooseBackupLocation" data-i18n="chooseBackupLocation">选择备份保存位置</button>
+          <div class="form-hint" style="text-align:center; margin-bottom:10px;" data-i18n="backupLocationHint">选择书签备份文件的保存文件夹</div>
+        </div>
+        
+        <!-- 查看备份路径（需要密码） -->
+        <div id="backupPathSection" style="margin-top:12px;">
+          <div class="form-group">
+            <label class="form-label" data-i18n="viewBackupPath">备份文件位置</label>
+            <div class="input-wrapper">
+              <input type="password" class="form-input" id="viewBackupPathPwd" data-i18n-attr="placeholder" data-i18n="enterPasswordConfirm" placeholder="输入密码查看备份路径" style="font-size:13px;">
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-block btn-sm" id="btnViewBackupPath" data-i18n="viewBackupPath">查看备份路径</button>
+          <div id="backupPathDisplay" style="display:none; margin-top:10px; padding:12px; background:rgba(0,122,255,0.1); border:1px solid rgba(0,122,255,0.3); border-radius:8px;">
+            <div style="font-size:12px; color:var(--text2); margin-bottom:6px;" data-i18n="backupFolder">备份文件夹：</div>
+            <div id="backupPathText" style="font-family:monospace; font-size:11px; word-break:break-all; color:var(--text); margin-bottom:10px; padding:8px; background:rgba(0,0,0,0.2); border-radius:6px;"></div>
+            <div style="font-size:12px; color:var(--text2); margin-bottom:6px;" data-i18n="terminalCommand">终端命令：</div>
+            <div id="backupCommandText" style="font-family:monospace; font-size:11px; word-break:break-all; color:var(--accent2); padding:8px; background:rgba(0,0,0,0.2); border-radius:6px; cursor:pointer;" title="点击复制"></div>
+            <div style="font-size:11px; color:var(--text3); margin-top:8px; text-align:center;" data-i18n="clickToCopy">点击命令可复制到剪贴板</div>
+          </div>
+        </div>
+        
+        <div id="lastBackupInfo" class="form-hint" style="text-align:center; margin:10px 0; padding:8px; background:rgba(255,255,255,0.05); border-radius:6px;">
+          <!-- 动态显示上次备份信息 -->
+        </div>
+
+        <div class="divider" data-i18n="uiSettings">界面设置</div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="language">语言 / Language</label>
+          <select class="form-input" id="languageSelect">
+            <option value="system" data-i18n="languageSystem">跟随系统 / Follow System</option>
+            <option value="zh" data-i18n="languageZh">简体中文</option>
+            <option value="en" data-i18n="languageEn">English</option>
+          </select>
+        </div>
+
+        <div class="divider" data-i18n="backupAndImport">Backup & Import</div>
+        <button class="btn btn-secondary btn-block btn-sm" id="btnExportBackup" data-i18n="btnExportBackupLabel">📥</button>
+        <div class="form-hint" style="text-align:center; margin-bottom:10px;" data-i18n="exportBackupHint">将备份导出到您选择的位置</div>
+        <button class="btn btn-secondary btn-block btn-sm" id="btnImportBackup" data-i18n="btnImportBackupLabel">📤</button>
+        <div class="form-hint" style="text-align:center;" data-i18n="importBackupHint">从 HTML 文件恢复书签到当前文件夹</div>
+
+        <div class="divider" style="margin-top:16px; color:var(--danger)" data-i18n="dangerZone">危险操作</div>
+        <button class="btn btn-danger btn-block btn-sm" id="btnDeleteVault" data-i18n="deleteVault">删除加密箱</button>
+      </div>
+      <div class="modal-footer" style="margin-top:16px;">
+        <button class="btn btn-secondary btn-block" id="btnCloseManage" data-i18n="close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast"></div>
+
+  <script src="ext-bridge.js"></script>
+  <script src="crypto.js"></script>
+  <script src="storage.js"></script>
+  <script src="bookmarks.js"></script>
+  <script src="backup.js"></script>
+  <script src="i18n.js"></script>
+  <script src="vault.js"></script>
+  <script src="webauthn.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
